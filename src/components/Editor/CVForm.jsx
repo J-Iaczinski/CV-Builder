@@ -1,19 +1,21 @@
-import { PersonalInfo } from './PersonalInfo';
-import { EducacionalInfo } from './EducacionalInfo';
+import { PersonalInfo } from "./PersonalInfo";
+import { EducacionalInfo } from "./EducacionalInfo";
 
 export function CVForm({
   onInputChange,
-  handleEducationAdd,
+  addEducationForm,
   education,
   handleEducacionalChange,
+  deleteEducacionalForm,
 }) {
   return (
     <>
       <PersonalInfo onInputChange={onInputChange} />
       <EducacionalInfo
-        handleEducationAdd={handleEducationAdd}
+        addEducationForm={addEducationForm}
         education={education}
         handleEducacionalChange={handleEducacionalChange}
+        deleteEducacionalForm={deleteEducacionalForm}
       />
     </>
   );

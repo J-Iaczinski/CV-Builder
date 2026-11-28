@@ -1,26 +1,36 @@
-import { useState } from 'react';
-import { CVForm } from './components/Editor/CVForm';
-import { CVResume } from './components/Resume/CVResume';
+import { useState } from "react";
+import { CVForm } from "./components/Editor/CVForm";
+import { CVResume } from "./components/Resume/CVResume";
 
-import './styles/layout.css';
-import initialResumeData from './data/initialResumeData';
+import "./styles/layout.css";
+import initialResumeData from "./data/initialResumeData";
 
 function App() {
   const [resume, setResume] = useState(initialResumeData);
 
-  const handleEducationAdd = () => {
+  const addEducationForm = () => {
     setResume((prevResume) => ({
       ...prevResume,
       education: [
         ...prevResume.education,
         {
           id: crypto.randomUUID(),
-          school: '',
-          course: '',
-          date: '',
+          school: "",
+          course: "",
+          date: "",
         },
       ],
     }));
+  };
+
+  // Function to delete the form (and current data) if the users click a btn
+  const deleteEducacionalForm = (id) => {
+    setResume((prev) => ({
+      ...prev,
+      education: prev.education.filter((item) => item.id !== id),
+    }));
+
+    console.log("i was clicked");
   };
 
   const handleInputChange = (e) => {
@@ -53,9 +63,10 @@ function App() {
         <div className="editor">
           <CVForm
             onInputChange={handleInputChange}
-            handleEducationAdd={handleEducationAdd}
+            addEducationForm={addEducationForm}
             education={resume.education}
             handleEducacionalChange={handleEducacionalChange}
+            deleteEducacionalForm={deleteEducacionalForm}
           />
         </div>
         <div className="resume">

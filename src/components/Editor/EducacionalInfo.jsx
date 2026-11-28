@@ -1,9 +1,10 @@
-import { Button } from './Button';
+import { Button } from "./Button";
 
 export function EducacionalInfo({
-  handleEducationAdd,
+  addEducationForm,
   education,
   handleEducacionalChange,
+  deleteEducacionalForm,
 }) {
   return (
     <>
@@ -11,36 +12,46 @@ export function EducacionalInfo({
       <h1>Education</h1>
 
       <Button
-        onClick={handleEducationAdd}
+        onClick={addEducationForm}
         className="btn-educ"
-        text={'Add Educacional Experience'}
+        text={"Add Educacional Experience"}
       />
       {education.map((education) => (
         <AddEducationInfo
           key={education.id}
           education={education}
           handleEducacionalChange={handleEducacionalChange}
+          deleteEducacionalForm={deleteEducacionalForm}
         />
       ))}
     </>
   );
 }
 
-export function AddEducationInfo({ education, handleEducacionalChange }) {
+export function AddEducationInfo({
+  education,
+  handleEducacionalChange,
+  deleteEducacionalForm,
+}) {
   return (
     <>
       <div className="card">
         {/* College */}
-        <div className="input">
-          <label htmlFor="course">Title of Study: </label>
-          <input
-            id="course"
-            name="course"
-            type="text"
-            placeholder="Electrical Engineering"
-            value={education.course}
-            onChange={(e) => handleEducacionalChange(e, education.id)}
-          />
+        <div className="input header-input">
+          <button onClick={() => deleteEducacionalForm(education.id)}>
+            DELETE
+          </button>
+          <div>
+            <label htmlFor="course">Title of Study: </label>
+            <input
+              id="course"
+              name="course"
+              type="text"
+              placeholder="Electrical Engineering"
+              value={education.course}
+              onChange={(e) => handleEducacionalChange(e, education.id)}
+            />
+          </div>
         </div>
         {/* Institute */}
         <div className="input">
