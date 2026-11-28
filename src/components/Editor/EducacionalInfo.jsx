@@ -1,76 +1,69 @@
-import { useState } from 'react';
 import { Button } from './Button';
 
-export function EducacionalInfo() {
-  const [showEducation, setShowEducation] = useState(false);
-
+export function EducacionalInfo({
+  handleEducationAdd,
+  education,
+  handleEducacionalChange,
+}) {
   return (
     <>
       {/* First Name */}
+      <h1>Education</h1>
 
       <Button
-        onClick={() => setShowEducation(true)}
+        onClick={handleEducationAdd}
         className="btn-educ"
         text={'Add Educacional Experience'}
       />
-      {showEducation && <AddEducationInfo />}
+      {education.map((education) => (
+        <AddEducationInfo
+          key={education.id}
+          education={education}
+          handleEducacionalChange={handleEducacionalChange}
+        />
+      ))}
     </>
   );
 }
 
-export function AddEducationInfo() {
+export function AddEducationInfo({ education, handleEducacionalChange }) {
   return (
     <>
       <div className="card">
-        <h1>Education</h1>
         {/* College */}
         <div className="input">
-          <label htmlFor="Course">Course: </label>
+          <label htmlFor="course">Title of Study: </label>
           <input
             id="course"
             name="course"
             type="text"
             placeholder="Electrical Engineering"
+            value={education.course}
+            onChange={(e) => handleEducacionalChange(e, education.id)}
           />
         </div>
-        {/* Last Name */}
+        {/* Institute */}
         <div className="input">
-          <label htmlFor="lastName">Last Name: </label>
+          <label htmlFor="instituteName">Institute Name: </label>
           <input
-            id="lastName"
-            name="lastName"
+            id="instituteName"
+            name="school"
             type="text"
-            placeholder="Fernandez"
+            placeholder="Federal University of Santa Catarina"
+            value={education.school}
+            onChange={(e) => handleEducacionalChange(e, education.id)}
           />
         </div>
-        {/* Last Name */}
+        {/* Date of Study */}
         <div className="input">
-          <label htmlFor="email">E-Mail </label>
+          <label htmlFor="dateStudy">Date: </label>
           <input
-            id="email"
-            name="email"
-            type="email"
-            placeholder="JohnFernandez@email.com"
-          />
-        </div>
-        {/* Phone Number */}
-        <div className="input">
-          <label htmlFor="phone">Phone: </label>
-          <input id="phone" name="phone" type="tel" placeholder="+1 123 4567" />
-        </div>
-        {/* Age */}
-        <div className="input">
-          <label htmlFor="age">Age: </label>
-          <input id="age" name="age" type="number" placeholder="Age" />
-        </div>
-        {/* Address */}
-        <div className="input">
-          <label htmlFor="address">Address: </label>
-          <input
-            id="address"
-            name="address"
-            type="text"
-            placeholder="Generic Adress, Number 233"
+            id="dateStudy"
+            name="date"
+            type="date"
+            placeholder=""
+            value={education.date}
+            onChange={(e) => handleEducacionalChange(e, education.id)}
           />
         </div>
       </div>

@@ -7,14 +7,39 @@ import initialResumeData from './data/initialResumeData';
 
 function App() {
   const [resume, setResume] = useState(initialResumeData);
-  // const [addEducation, setAddEducation] = useState(initialResumeData);
+
+  const handleEducationAdd = () => {
+    setResume((prevResume) => ({
+      ...prevResume,
+      education: [
+        ...prevResume.education,
+        {
+          id: crypto.randomUUID(),
+          school: '',
+          course: '',
+          date: '',
+        },
+      ],
+    }));
+  };
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
-    setResume({
-      ...resume,
+    setResume((prev) => ({
+      ...prev,
       personalInfo: { ...resume.personalInfo, [name]: value },
-    });
+    }));
+  };
+
+  const handleEducacionalChange = (e, id) => {
+    const { name, value } = e.target;
+
+    setResume((prev) => ({
+      ...prev,
+      education: prev.education.map((item) =>
+        item.id === id ? { ...item, [name]: value } : item,
+      ),
+    }));
   };
 
   return (
@@ -26,7 +51,12 @@ function App() {
 
       <main className="main-container">
         <div className="editor">
-          <CVForm onInputChange={handleInputChange} />
+          <CVForm
+            onInputChange={handleInputChange}
+            handleEducationAdd={handleEducationAdd}
+            education={resume.education}
+            handleEducacionalChange={handleEducacionalChange}
+          />
         </div>
         <div className="resume">
           <CVResume resume={resume} />
