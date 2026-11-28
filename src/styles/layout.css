@@ -1,0 +1,19 @@
+.main-container {
+  display: flex;
+  min-height: 100vw;
+  gap: 20px;
+}
+
+.editor,
+.resume {
+  flex: 1;
+  padding: 30px;
+  border: 1px solid black;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px;
+}
