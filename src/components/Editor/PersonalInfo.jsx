@@ -1,7 +1,7 @@
 export function PersonalInfo({ onInputChange }) {
   return (
     <>
-      <h1>Personal Information</h1>
+      <h2>Personal Information</h2>
       <div className="card">
         {/* First Name */}
         <div className="input">

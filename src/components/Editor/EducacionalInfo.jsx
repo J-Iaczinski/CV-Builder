@@ -1,18 +1,17 @@
 import { Button } from "./Button";
 
 export function EducacionalInfo({
-  addEducationForm,
+  addSection,
   education,
-  handleEducacionalChange,
-  deleteEducacionalForm,
+  handleSectionChange,
+  deleteSection,
 }) {
   return (
     <>
-      {/* First Name */}
-      <h1>Education</h1>
+      <h2>Education</h2>
 
       <Button
-        onClick={addEducationForm}
+        onClick={() => addSection("education")}
         className="btn-educ"
         text={"Add Educacional Experience"}
       />
@@ -20,8 +19,8 @@ export function EducacionalInfo({
         <AddEducationInfo
           key={education.id}
           education={education}
-          handleEducacionalChange={handleEducacionalChange}
-          deleteEducacionalForm={deleteEducacionalForm}
+          handleSectionChange={handleSectionChange}
+          deleteSection={deleteSection}
         />
       ))}
     </>
@@ -30,17 +29,20 @@ export function EducacionalInfo({
 
 export function AddEducationInfo({
   education,
-  handleEducacionalChange,
-  deleteEducacionalForm,
+
+  deleteSection,
+  handleSectionChange,
 }) {
   return (
     <>
       <div className="card">
         {/* College */}
         <div className="input header-input">
-          <button onClick={() => deleteEducacionalForm(education.id)}>
-            DELETE
-          </button>
+          <Button
+            onClick={() => deleteSection("education", education.id)}
+            className="btn-delete"
+            text={"Delete"}
+          />
           <div>
             <label htmlFor="course">Title of Study: </label>
             <input
@@ -49,7 +51,9 @@ export function AddEducationInfo({
               type="text"
               placeholder="Electrical Engineering"
               value={education.course}
-              onChange={(e) => handleEducacionalChange(e, education.id)}
+              onChange={(e) =>
+                handleSectionChange("education", e, education.id)
+              }
             />
           </div>
         </div>
@@ -62,7 +66,7 @@ export function AddEducationInfo({
             type="text"
             placeholder="Federal University of Santa Catarina"
             value={education.school}
-            onChange={(e) => handleEducacionalChange(e, education.id)}
+            onChange={(e) => handleSectionChange("education", e, education.id)}
           />
         </div>
         {/* Date of Study */}
@@ -74,7 +78,7 @@ export function AddEducationInfo({
             type="date"
             placeholder=""
             value={education.date}
-            onChange={(e) => handleEducacionalChange(e, education.id)}
+            onChange={(e) => handleSectionChange("education", e, education.id)}
           />
         </div>
       </div>
