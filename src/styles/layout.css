@@ -20,18 +20,20 @@ body {
 
 .main-container {
   display: flex;
-  min-height: 100vw;
+  align-items: flex-start;
   gap: 20px;
+  min-height: 100vh;
 }
 
 body {
-  max-width: 1100px;
+  max-width: 1500px;
   margin: 0 auto;
   padding: 0 20px;
 }
 
 .editor {
   flex: 1;
+  min-width: 0;
   padding: 30px;
 }
 
@@ -40,15 +42,28 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px;
+  padding: 10px 30px;
+  margin-bottom: 10px;
 }
 
 .resume-bg {
-  background-color: rgb(62, 62, 62);
+  background-color: var(--surface-2);
+
   flex: 1;
+  min-width: 0;
+
   display: flex;
-  align-items: top;
+  align-items: center;
   justify-content: center;
+
+  border: solid 2px var(--border);
+  border-radius: 15px;
+
   padding: 30px;
-  border: 1px solid black;
+  margin-bottom: 30px;
+
+  position: sticky;
+  top: 20px;
+
+  height: fit-content;
 }

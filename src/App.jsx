@@ -69,9 +69,7 @@ function App() {
             />
           </div>
           <div className="resume-bg">
-            <div className="resume">
-              <CVResume resume={resume} />
-            </div>
+            <CVResume resume={resume} />
           </div>
         </main>
       </div>

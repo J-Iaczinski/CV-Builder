@@ -1,14 +1,32 @@
+.paper-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.paper-scaler {
+  position: relative;
+  flex-shrink: 0;
+}
+
 .resume {
+  box-sizing: border-box;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  transform-origin: top left;
+
+  width: 794px;
+  height: 1123px;
+
+  background-color: white;
+  padding: 40px 44px;
+
   --cv-text: #1a1a1a;
   --cv-muted: #555;
   --cv-line: #1a1a1a;
-
-  box-sizing: border-box;
-  background-color: white;
-  padding: 40px 44px;
-  width: 100%;
-  max-width: 794px;
-  min-height: 1123px;
 
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 12px;
