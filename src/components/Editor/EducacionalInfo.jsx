@@ -38,11 +38,6 @@ export function AddEducationInfo({
       <div className="card">
         {/* College */}
         <div className="input header-input">
-          <Button
-            onClick={() => deleteSection("education", education.id)}
-            className="btn-delete"
-            text={"Delete"}
-          />
           <div>
             <label htmlFor="course">Title of Study: </label>
             <input
@@ -81,6 +76,11 @@ export function AddEducationInfo({
             onChange={(e) => handleSectionChange("education", e, education.id)}
           />
         </div>
+        <Button
+          onClick={() => deleteSection("education", education.id)}
+          className="btn-delete"
+          text={"Delete"}
+        />
       </div>
     </>
   );

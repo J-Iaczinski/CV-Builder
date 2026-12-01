@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { CVForm } from "./components/Editor/CVForm";
-import { PDFViewer } from "@react-pdf/renderer";
 
 import "./styles/layout.css";
 import initialResumeData, { emptyEntries } from "./data/initialResumeData";
-import { CVPdf } from "./components/Resume/CVpdf";
 import { CVResume } from "./components/Resume/CVResume";
+import { Button } from "./components/Editor/Button";
 
 function App() {
   //
@@ -56,7 +55,7 @@ function App() {
       <div className="container">
         <header>
           <div>CV Builder</div>
-          <div>Download PDF</div>
+          <Button onClick={""} text={"Donwload PDF"} className={"btn-sucess"} />
         </header>
         <main className="main-container">
           <div className="editor">

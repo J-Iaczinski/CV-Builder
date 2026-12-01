@@ -1,3 +1,5 @@
+import "./editor.css";
+
 export function PersonalInfo({ onInputChange }) {
   return (
     <>
@@ -5,7 +7,7 @@ export function PersonalInfo({ onInputChange }) {
       <div className="card">
         {/* First Name */}
         <div className="input">
-          <label htmlFor="firstName">First Name: </label>
+          <label htmlFor="firstName">Full Name: </label>
           <input
             id="firstName"
             name="firstName"
@@ -16,14 +18,17 @@ export function PersonalInfo({ onInputChange }) {
         </div>
         {/* Last Name */}
         <div className="input">
-          <label htmlFor="lastName">Last Name: </label>
-          <input
-            id="lastName"
-            name="lastName"
-            type="text"
-            placeholder="Fernandez"
-            onChange={onInputChange}
-          />
+          <div className="input">
+            <label htmlFor="desc">Description: </label>
+            <textarea
+              id="desc"
+              name="desc"
+              rows={4}
+              maxLength={300}
+              placeholder="Write a short description about yourself"
+              onChange={onInputChange}
+            />
+          </div>
         </div>
         {/* Last Name */}
         <div className="input">
@@ -37,26 +42,28 @@ export function PersonalInfo({ onInputChange }) {
           />
         </div>
         {/* Phone Number */}
-        <div className="input">
-          <label htmlFor="phone">Phone: </label>
-          <input
-            id="phone"
-            name="phone"
-            type="tel"
-            placeholder="+1 123 4567"
-            onChange={onInputChange}
-          />
-        </div>
-        {/* Age */}
-        <div className="input">
-          <label htmlFor="age">Age: </label>
-          <input
-            id="age"
-            name="age"
-            type="number"
-            placeholder="Age"
-            onChange={onInputChange}
-          />
+        <div className="row">
+          <div className="input">
+            <label htmlFor="phone">Phone: </label>
+            <input
+              id="phone"
+              name="phone"
+              type="tel"
+              placeholder="+1 123 4567"
+              onChange={onInputChange}
+            />
+          </div>
+          {/* Age */}
+          <div className="input">
+            <label htmlFor="age">Age: </label>
+            <input
+              id="age"
+              name="age"
+              type="number"
+              placeholder="Age"
+              onChange={onInputChange}
+            />
+          </div>
         </div>
         {/* Address */}
         <div className="input">
@@ -73,8 +80,3 @@ export function PersonalInfo({ onInputChange }) {
     </>
   );
 }
-
-//     email: '',
-//     phone: '',
-//     address: '',
-//     age: '',

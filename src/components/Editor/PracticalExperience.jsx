@@ -13,7 +13,7 @@ export function PraticalExp({
       <Button
         onClick={() => addSection("experience")}
         className="btn-educ"
-        text={"Add Educacional Experience"}
+        text={"Add Job Experience"}
       />
       {experience.map((experience) => (
         <AddExperienceInfo
@@ -35,13 +35,23 @@ export function AddExperienceInfo({
   return (
     <>
       <div className="card">
-        {/* College */}
-        <div className="input header-input">
-          <Button
-            onClick={() => deleteSection("experience", experience.id)}
-            className="btn-delete"
-            text={"Delete"}
+        {/* Institute */}
+        <div className="card-title">{experience.company}</div>
+        <div className="input">
+          <label htmlFor="position">Position Title: </label>
+          <input
+            id="position"
+            name="position"
+            type="text"
+            placeholder=""
+            value={experience.position}
+            onChange={(e) =>
+              handleSectionChange("experience", e, experience.id)
+            }
           />
+        </div>
+
+        <div className="input header-input">
           <div>
             <label htmlFor="company">Company Name: </label>
             <input
@@ -56,27 +66,15 @@ export function AddExperienceInfo({
             />
           </div>
         </div>
-        {/* Institute */}
-        <div className="input">
-          <label htmlFor="position">Position Title: </label>
-          <input
-            id="position"
-            name="position"
-            type="text"
-            placeholder=""
-            value={experience.position}
-            onChange={(e) =>
-              handleSectionChange("experience", e, experience.id)
-            }
-          />
-        </div>
         {/* Date of Study */}
         <div className="input">
           <label htmlFor="resp">Main Responsibilities: </label>
-          <input
+          <textarea
             id="resp"
             name="resp"
             type="text"
+            rows={4}
+            maxLength={400}
             placeholder=""
             value={experience.resp}
             onChange={(e) =>
@@ -84,7 +82,7 @@ export function AddExperienceInfo({
             }
           />
         </div>
-        <div className="input">
+        <div className="input row">
           <div>
             <label htmlFor="startDate">Start Date: </label>
             <input
@@ -112,6 +110,11 @@ export function AddExperienceInfo({
             />
           </div>
         </div>
+        <Button
+          onClick={() => deleteSection("experience", experience.id)}
+          className="btn-delete"
+          text={"Delete"}
+        />
       </div>
     </>
   );

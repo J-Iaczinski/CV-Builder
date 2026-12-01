@@ -2,6 +2,7 @@ const initialResumeData = {
   personalInfo: {
     firstName: "",
     lastName: "",
+    desc: "",
     email: "",
     phone: "",
     address: "",

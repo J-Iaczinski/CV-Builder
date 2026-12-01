@@ -1,3 +1,23 @@
+:root {
+  color-scheme: dark;
+
+  --bg: #151618;
+  --surface: #1e2023;
+  --surface-2: #26292d;
+  --border: #34383d;
+  --text: #ece9e4;
+  --text-muted: #98a0a8;
+  --accent: #1d4e6b;
+  --accent-hover: #26668a;
+  --focus: #6fb3d9;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: Helvetica, sans-serif;
+}
+
 .main-container {
   display: flex;
   min-height: 100vw;
@@ -13,7 +33,6 @@ body {
 .editor {
   flex: 1;
   padding: 30px;
-  border: 1px solid black;
 }
 
 header {

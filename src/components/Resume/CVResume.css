@@ -1,49 +1,108 @@
 .resume {
+  --cv-text: #1a1a1a;
+  --cv-muted: #555;
+  --cv-line: #1a1a1a;
+
   box-sizing: border-box;
   background-color: white;
-  padding: 30px;
+  padding: 40px 44px;
   width: 100%;
   max-width: 794px;
   min-height: 1123px;
 
-  font-family: Helvetica, Arial, sans-serif;
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 12px;
-  color: black;
-
-  line-height: 1.4;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  text-align: left;
+  color: var(--cv-text);
 }
+
 .resume * {
   margin: 0;
 }
 
-.resume .personal-info {
+/* Header */
+.resume .resume-header {
   display: flex;
-  gap: 8px;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 24px;
 }
 
-.resume .title {
-  font-size: 2em;
-  font-weight: bold;
-  margin-bottom: 3px;
+.resume .name {
+  max-width: 60%;
+  font-size: 2.2em;
+  font-weight: 400;
+  line-height: 1.25;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+}
+
+.resume .contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  color: var(--cv-muted);
+  overflow-wrap: anywhere;
+}
+
+/* Sections */
+.resume .resume-section {
+  margin-bottom: 22px;
 }
 
 .resume .subtitle {
-  font-size: 1.2em;
-  font-weight: bold;
-  color: rgb(0, 123, 154);
+  font-size: 0.95em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  padding-bottom: 6px;
+  margin-bottom: 12px;
+  border-bottom: 2px solid var(--cv-line);
 }
 
-.resume hr {
-  border: none;
-  border-top: 3px solid rgb(0, 123, 154);
+/* Entries */
+.resume .entry {
+  margin-bottom: 12px;
+  break-inside: avoid;
 }
 
-.resume hr.solid {
-  margin: 15px 0;
+.resume .entry-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
 }
 
-.resume hr.solid-sub {
-  border-top-width: 2px;
-  margin: 4px 0;
-  border-color: rgba(0, 123, 154, 0.252);
+.resume .entry-title {
+  font-weight: 700;
+}
+
+.resume .entry-date {
+  white-space: nowrap;
+}
+
+/* Text and bullets */
+.resume .text {
+  white-space: pre-line;
+}
+
+.resume .bullets {
+  list-style: none;
+  padding: 0;
+  margin-top: 2px;
+}
+
+.resume .bullets li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.resume .bullets li::before {
+  content: "•";
+  position: absolute;
+  left: 2px;
 }

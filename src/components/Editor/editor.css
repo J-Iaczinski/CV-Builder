@@ -1,0 +1,143 @@
+:root {
+  color-scheme: dark;
+
+  --bg: #121316;
+  --surface: #191b20;
+  --surface-2: #20232a;
+  --border: #2c303a;
+  --text: #e8e6e1;
+  --text-muted: #8f94a1;
+  --accent: #24407a;
+  --accent-hover: #2f5199;
+  --focus: #e0a458;
+
+  --danger: #a8403d;
+  --danger-hover: #c24f4b;
+  --danger-text: #ef8e89;
+  --danger-soft: rgba(239, 142, 137, 0.14);
+
+  --success: #2a7d66;
+  --success-hover: #35977d;
+  --success-text: #000f09;
+  --success-soft: rgba(111, 211, 176, 0.14);
+}
+
+.editor {
+  font-family: Helvetica, sans-serif;
+  color: var(--text);
+}
+
+.card-title {
+  color: var(--text);
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.editor h2 {
+  font-size: 1.25rem;
+  margin-bottom: 12px;
+  color: var(--text);
+}
+
+.editor .card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+
+.editor .input {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.editor .input label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.editor .input input,
+.editor .input textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: var(--text);
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.editor .input input::placeholder,
+.editor .input textarea::placeholder {
+  color: #6b7485;
+}
+
+.editor .input input:focus,
+.editor .input textarea:focus {
+  outline: none;
+  border-color: var(--focus);
+  box-shadow: 0 0 0 3px rgba(91, 141, 239, 0.25);
+}
+
+.editor .input textarea {
+  resize: none;
+}
+
+.editor .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.editor .btn-delete {
+  background-color: var(--danger-soft);
+  color: var(--danger-text);
+  border: 1px dashed var(--danger);
+  transition: ease 0.15s;
+}
+
+.editor .btn-delete:hover {
+  background-color: var(--danger);
+  color: white;
+}
+
+.editor button {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+}
+
+.editor button:hover {
+  background-color: var(--accent-hover);
+}
+
+.editor .btn-educ {
+  margin-bottom: 10px;
+}
+
+.btn-sucess {
+  padding: 10px;
+  border-radius: 5px;
+  background-color: var(--success);
+  color: var(--success-text);
+  border: none;
+  transition: ease 0.15s;
+  font-weight: bolder;
+  cursor: pointer;
+}
+
+.btn-sucess:hover {
+  background-color: var(--success-hover);
+  color: black;
+}

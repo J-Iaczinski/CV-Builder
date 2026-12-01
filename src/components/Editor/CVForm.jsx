@@ -14,17 +14,17 @@ export function CVForm({
   return (
     <>
       <PersonalInfo onInputChange={onInputChange} />
-      <EducacionalInfo
-        addSection={addSection}
-        education={education}
-        handleSectionChange={handleSectionChange}
-        deleteSection={deleteSection}
-      />
       <PraticalExp
         addSection={addSection}
         deleteSection={deleteSection}
         handleSectionChange={handleSectionChange}
         experience={experience}
+      />
+      <EducacionalInfo
+        addSection={addSection}
+        education={education}
+        handleSectionChange={handleSectionChange}
+        deleteSection={deleteSection}
       />
     </>
   );

@@ -1,68 +1,96 @@
 import "./CVResume.css";
 
+const formatMonth = (value) => {
+  if (!value) return "";
+  const [year, month] = value.split("-");
+  return new Date(year, month - 1).toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+  });
+};
+
 export function CVResume({ resume }) {
   const { personalInfo, education, experience } = resume;
-  const { firstName, lastName, email, phone, age, address } = personalInfo;
+  const { firstName, email, phone, age, address, desc } = personalInfo;
 
   return (
     <>
-      <section className="title-div">
-        {firstName || lastName ? (
-          <p className="title">
-            {firstName} {lastName}
-          </p>
-        ) : (
-          <p className="title">Your Name</p>
-        )}
-      </section>
-      <section className="personal-info">
-        <div className="email">{email}</div>
-        <div className="phone">{phone}</div>
-        <div className="age">{age}</div>
-      </section>
-      <section>
-        <div className="address">{address}</div>
-      </section>
+      <div className="resume-header">
+        <h1 className="name">{firstName || "Your Name"}</h1>
 
-      <hr className="solid"></hr>
+        <div className="contact">
+          {phone && <span>{phone}</span>}
+          {email && <span>{email}</span>}
+          {address && <span>{address}</span>}
+          {age && <span>{age} years old</span>}
+        </div>
+      </div>
 
-      {education.length > 0 && (
-        <section>
-          <p className="subtitle">Education</p>
-          <hr className="solid-sub"></hr>
-
-          {education.map((item) => (
-            <div key={item.id}>
-              <p>{item.course}</p>
-              <p>{item.school}</p>
-              <p>{item.date}</p>
-            </div>
-          ))}
+      {desc && (
+        <section className="resume-section">
+          <h2 className="subtitle">Professional Summary</h2>
+          <p className="text">{desc}</p>
         </section>
       )}
 
       {experience.length > 0 && (
-        <section>
-          <p className="subtitle">Experience</p>
-          <hr className="solid-sub"></hr>
+        <section className="resume-section">
+          <h2 className="subtitle">Work History</h2>
 
-          {experience.map((item) => (
-            <div key={item.id}>
-              <p>{item.company}</p>
-              <p>{item.position}</p>
-              <p>{item.resp}</p>
+          {experience.map((item) => {
+            const hasDates = item.startDate || item.endDate || item.current;
+            const bullets = (item.resp || "")
+              .split("\n")
+              .filter((line) => line.trim() !== "");
 
-              {(item.startDate || item.endDate) && (
-                <p>
-                  {item.startDate} - {item.endDate}
-                </p>
-              )}
+            return (
+              <div className="entry" key={item.id}>
+                <div className="entry-row">
+                  <p className="entry-title">
+                    {item.position}
+                    {item.position && item.company && ", "}
+                    {item.company}
+                  </p>
+
+                  {hasDates && (
+                    <p className="entry-date">
+                      {formatMonth(item.startDate)}
+                      {item.startDate &&
+                        (item.endDate || item.current) &&
+                        " – "}
+                      {item.current ? "Current" : formatMonth(item.endDate)}
+                    </p>
+                  )}
+                </div>
+
+                {bullets.length > 0 && (
+                  <ul className="bullets">
+                    {bullets.map((line, index) => (
+                      <li key={index}>{line}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            );
+          })}
+        </section>
+      )}
+
+      {education.length > 0 && (
+        <section className="resume-section">
+          <h2 className="subtitle">Education</h2>
+
+          {education.map((item) => (
+            <div className="entry" key={item.id}>
+              <div className="entry-row">
+                <p>{item.course}</p>
+                <p className="entry-date">{item.date}</p>
+              </div>
+              <p className="entry-title">{item.school}</p>
             </div>
           ))}
         </section>
       )}
-      <section className="personal-info"></section>
-      <section></section>
     </>
   );
 }
