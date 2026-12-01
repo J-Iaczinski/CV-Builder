@@ -36,7 +36,9 @@ export function AddExperienceInfo({
     <>
       <div className="card">
         {/* Institute */}
-        <div className="card-title">{experience.company}</div>
+        {experience.company && (
+          <div className="card-title">{experience.company}</div>
+        )}
         <div className="input">
           <label htmlFor="position">Position Title: </label>
           <input

@@ -28,7 +28,7 @@
 }
 
 .card-title {
-  color: var(--text);
+  color: var(--text-muted);
   font-weight: bold;
   margin-bottom: 10px;
 }
@@ -127,17 +127,15 @@
 }
 
 .btn-sucess {
-  padding: 10px;
-  border-radius: 5px;
-  background-color: var(--success);
-  color: var(--success-text);
-  border: none;
-  transition: ease 0.15s;
-  font-weight: bolder;
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background-color: var(--accent);
+  color: white;
+  text-decoration: none;
   cursor: pointer;
 }
 
 .btn-sucess:hover {
-  background-color: var(--success-hover);
-  color: black;
+  background-color: var(--accent-hover);
 }

@@ -4,7 +4,10 @@ import { CVForm } from "./components/Editor/CVForm";
 import "./styles/layout.css";
 import initialResumeData, { emptyEntries } from "./data/initialResumeData";
 import { CVResume } from "./components/Resume/CVResume";
-import { Button } from "./components/Editor/Button";
+
+import { PDFDownloadLink } from "@react-pdf/renderer";
+
+import { CVDocument } from "./components/Resume/CVDocument";
 
 function App() {
   //
@@ -55,7 +58,18 @@ function App() {
       <div className="container">
         <header>
           <div>CV Builder</div>
-          <Button onClick={""} text={"Donwload PDF"} className={"btn-sucess"} />
+          <PDFDownloadLink
+            document={<CVDocument resume={resume} />}
+            fileName="curriculum.pdf"
+            className="btn-sucess"
+          >
+            {({ loading, error }) => {
+              if (loading) return "Generating PDF...";
+              if (error) return "Error Generating PDF";
+
+              return "Download PDF";
+            }}
+          </PDFDownloadLink>
         </header>
         <main className="main-container">
           <div className="editor">
