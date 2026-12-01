@@ -1,5 +1,7 @@
 # CV Builder
 
+[LIVE LINK](https://cv-builder-gules-gamma.vercel.app/)
+
 A simple and interactive CV Builder built with React. It allows users to create a resume by filling out a form and instantly previewing the result. Users can add or remove work experience and education entries, edit their personal information, and download the finished resume as a PDF.
 
 This project was developed as part of [The Odin Project](https://www.theodinproject.com/) curriculum.
