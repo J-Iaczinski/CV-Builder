@@ -8,6 +8,7 @@ import { CVResume } from "./components/Resume/CVResume";
 import { PDFDownloadLink } from "@react-pdf/renderer";
 
 import { CVDocument } from "./components/Resume/CVDocument";
+import { Footer } from "./components/Footer/Footer";
 
 function App() {
   //
@@ -87,6 +88,7 @@ function App() {
           </div>
         </main>
       </div>
+      <Footer />
     </>
   );
 }
