@@ -79,3 +79,10 @@ This project was an opportunity to practice and apply several fundamental React 
 This application was built as part of **The Odin Project's React curriculum**, with the goal of strengthening my understanding of React fundamentals and building an interactive application from scratch.
 
 Rather than focusing only on the final result, the project provided practical experience with component architecture, state management, controlled forms, dynamic data rendering, and integrating external libraries.
+
+## Future Improvements
+
+- Improve the UX of adding work experience and education entries.
+- Display newly created forms above existing entries.
+- Improve form navigation when managing multiple entries.
+- Review responsive layout and accessibility.
